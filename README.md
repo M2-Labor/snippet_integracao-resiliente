@@ -1,6 +1,7 @@
 # integracao-resiliente
 
 [![CI](https://github.com/M2-Labor/snippet_integracao-resiliente/actions/workflows/ci.yml/badge.svg)](https://github.com/M2-Labor/snippet_integracao-resiliente/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests](https://img.shields.io/badge/tests-9%20passed-brightgreen)
 
 Padrões de resiliência para integrações: **retry com backoff exponencial**,
 **idempotência por chave** e **rate limit por janela**. Stdlib only — zero
