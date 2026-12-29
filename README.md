@@ -1,0 +1,51 @@
+# integracao-resiliente
+
+[![CI](https://github.com/M2-Labor/snippet_integracao-resiliente/actions/workflows/ci.yml/badge.svg)](https://github.com/M2-Labor/snippet_integracao-resiliente/actions/workflows/ci.yml)
+
+Padrões de resiliência para integrações: **retry com backoff exponencial**,
+**idempotência por chave** e **rate limit por janela**. Stdlib only — zero
+dependências externas.
+
+## Como rodar
+
+```bash
+python run.py
+```
+
+Testes:
+
+```bash
+python -m pytest -q --cov=resiliencia --cov-report=term
+```
+
+## O que prova
+
+- Retry com backoff exponencial (`0.1`, `0.2`, …) e limite de tentativas
+- Exceção **não transitória** propaga na hora (não mascara bug)
+- Idempotência: mesma chave executa o efeito uma vez; chaves distintas executam cada uma
+- Rate limit com renovação de janela via relógio injetado
+- 9 testes offline, tempo determinístico (sem `sleep` real)
+
+## Output real
+
+```text
+$ python run.py
+retry: ok | tentativas: 3 | esperas: [0.1, 0.2]
+idem 1: 4990 | idem 2: 4990
+execucoes reais: 1 | chaves: ['evt-1']
+rate limit: [True, True, False]
+apos janela: True
+```
+
+## Limitação
+
+Idempotência em memória (não sobrevive a restart) e rate limit por processo.
+Próximo passo: persistir chaves em SQLite/Redis e adicionar circuit breaker.
+
+## Estrutura
+
+```text
+resiliencia.py     # retry, idempotência e rate limiter
+run.py             # demo offline
+test_resiliencia.py
+```
